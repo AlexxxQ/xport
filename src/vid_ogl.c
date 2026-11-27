@@ -651,6 +651,19 @@ static void vid_vertices(GLuint buffer, uint32 stride, GLuint array)
         glVertexAttribIPointer(6, 2, GL_UNSIGNED_SHORT, stride, (const void *)offsetof(VID_VERTEX16, rect));
         return;
     }
+    if (stride == sizeof(VID_VERTEXHD))
+    {
+        for (uint32 attr = 0; attr < 7; ++attr)
+            glEnableVertexAttribArray(attr);
+        glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, stride, (const void *)offsetof(VID_VERTEXHD, pos));
+        glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, stride, (const void *)offsetof(VID_VERTEXHD, uv));
+        glVertexAttribPointer(2, 4, GL_UNSIGNED_BYTE, GL_FALSE, stride, (const void *)offsetof(VID_VERTEXHD, color));
+        glVertexAttribPointer(3, 4, GL_SHORT, GL_FALSE, stride, (const void *)offsetof(VID_VERTEXHD, n));
+        glVertexAttribPointer(4, 4, GL_FLOAT, GL_FALSE, stride, (const void *)offsetof(VID_VERTEXHD, extra));
+        glVertexAttribIPointer(5, 4, GL_UNSIGNED_SHORT, stride, (const void *)offsetof(VID_VERTEXHD, tex));
+        glVertexAttribIPointer(6, 2, GL_UNSIGNED_SHORT, stride, (const void *)offsetof(VID_VERTEXHD, rect));
+        return;
+    }
     glDisableVertexAttribArray(5);
     glDisableVertexAttribArray(6);
     glEnableVertexAttribArray(0);
@@ -1685,6 +1698,16 @@ VID_VERTEX16 *vid_mesh_data_16(VID_GEOMETRY *geometry)
     return geometry && geometry->stride == sizeof(VID_VERTEX16) && !geometry->released && !geometry->immutable && geometry->refs == 1 ? geometry->vertices : NULL;
 }
 
+VID_GEOMETRY *vid_mesh_create_hd(uint32 vertices)
+{
+    return vid_mesh_create_size(vertices, sizeof(VID_VERTEXHD));
+}
+
+VID_VERTEXHD *vid_mesh_data_hd(VID_GEOMETRY *geometry)
+{
+    return geometry && geometry->stride == sizeof(VID_VERTEXHD) && !geometry->released && !geometry->immutable && geometry->refs == 1 ? (VID_VERTEXHD *)geometry->vertices : NULL;
+}
+
 VID_VERTEX3D *vid_mesh_data_3d(VID_GEOMETRY *geometry)
 {
     return geometry && geometry->stride == sizeof(VID_VERTEX3D) && !geometry->released && !geometry->immutable && geometry->refs == 1 ? geometry->vertices : NULL;
@@ -2071,6 +2094,7 @@ sint32 vid_target_copy(VID_TARGET *destination, const VID_TARGET *source)
     {
         glDisable(GL_SCISSOR_TEST);
         glBindFramebuffer(GL_READ_FRAMEBUFFER, source->framebuffer);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, destination->framebuffer);
         {
             GLenum color = GL_COLOR_ATTACHMENT0;
             glReadBuffer(color);

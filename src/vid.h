@@ -73,6 +73,15 @@ typedef struct VID_VERTEX16
     uint16 tex[4], rect[2];
 } VID_VERTEX16;
 
+typedef struct VID_VERTEXHD
+{
+    float pos[4], uv[2];
+    uint8 color[4];
+    sint16 n[4];
+    float extra[4];
+    uint16 tex[4], rect[2];
+} VID_VERTEXHD;
+
 enum
 {
     VID_AUX_TEXTURES = 8,
@@ -146,6 +155,8 @@ extern "C"
     VID_VERTEX2D *vid_mesh_data_2d(VID_GEOMETRY *geometry);
     VID_GEOMETRY *vid_mesh_create_16(uint32 vertices);
     VID_VERTEX16 *vid_mesh_data_16(VID_GEOMETRY *geometry);
+    VID_GEOMETRY *vid_mesh_create_hd(uint32 vertices);
+    VID_VERTEXHD *vid_mesh_data_hd(VID_GEOMETRY *geometry);
     VID_INDEX *vid_index_create(uint32 count);
     uint32 *vid_index_data(VID_INDEX *indices);
     void vid_index_commit(VID_INDEX *indices, uint32 count);
