@@ -177,7 +177,7 @@ EM_JS(uint32, xport_gamepad_buttons, (sint32 player, uint8 *axes, sint32 pad_hac
         HEAPU8[axes + 1] = axis(3);
         HEAPU8[axes + 2] = axis(0);
         HEAPU8[axes + 3] = axis(1);
-        HEAPU8[axes + 4] = pad.axes.length >= 4 ? 1 : 0;
+        HEAPU8[axes + 4] = pad.axes.length >= 2 ? 1 : 0;
         HEAPU8[axes + 5] = (pressed(pad, 12) ? 1 : 0) | (pressed(pad, 13) ? 2 : 0) | (pressed(pad, 14) ? 4 : 0) | (pressed(pad, 15) ? 8 : 0);
         if (pad_hack && pad.axes.length > 1)
         {

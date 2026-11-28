@@ -4879,7 +4879,12 @@ void PadInitDirect(uint8 *pad1, uint8 *pad2)
     pad_packets[1] = pad2;
     memset(pad_alignment, 0xFF, sizeof(pad_alignment));
     memset(pad_current_id, 0, sizeof(pad_current_id));
+#if defined(AP_WEB) && defined(XPORT_WEB_PAD_ANALOG_DEFAULT)
+    // Select analog mode even if the browser has not exposed the pad yet
+    pad_main_mode[0] = pad_main_mode[1] = 1;
+#else
     pad_main_mode[0] = pad_main_mode[1] = 0;
+#endif
     memset(pad_main_mode_lock, 0, sizeof(pad_main_mode_lock));
     bios_pad_initialized = 1u;
     if (pad1)
