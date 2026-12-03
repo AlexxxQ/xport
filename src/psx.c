@@ -4879,8 +4879,8 @@ void PadInitDirect(uint8 *pad1, uint8 *pad2)
     pad_packets[1] = pad2;
     memset(pad_alignment, 0xFF, sizeof(pad_alignment));
     memset(pad_current_id, 0, sizeof(pad_current_id));
-#if defined(AP_WEB) && defined(XPORT_WEB_PAD_ANALOG_DEFAULT)
-    // Select analog mode even if the browser has not exposed the pad yet
+#if defined(XPORT_PAD_ANALOG_DEFAULT)
+    // Select analog mode before the host detects a controller
     pad_main_mode[0] = pad_main_mode[1] = 1;
 #else
     pad_main_mode[0] = pad_main_mode[1] = 0;
